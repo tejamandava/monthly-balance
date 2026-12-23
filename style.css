@@ -30,3 +30,87 @@
 .vault-badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--green);padding:7px 10px;border-radius:10px;font-size:13px;font-weight:650}
 @media(max-width:420px){.brand strong{font-size:19px}.brand span{font-size:12px}.header-inner{padding-inline:14px}.gate-card{padding:24px}.hero-number{font-size:37px}.hero-row strong{font-size:21px}}
 @media(prefers-color-scheme:dark){.category-progress{background:#29392e}.category-progress::-webkit-progress-bar{background:#29392e}.category-progress::-webkit-progress-value{background:#86b794}.category-progress::-moz-progress-bar{background:#86b794}}
+
+.passkey-cta{display:grid;gap:9px;margin:5px 0 18px}
+.passkey-cta .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.passkey-icon{width:23px;height:23px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.passkey-settings{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:14px;margin-top:3px}
+.passkey-settings strong{font-size:16px}
+.store-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}
+.store-row:last-child{border-bottom:0;padding-bottom:0}
+.store-row span{overflow-wrap:anywhere}
+.store-row strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* TM identity: a compact, bold monogram using the same colors as the app. */
+.brand-icon{font-size:18px;font-weight:850;letter-spacing:-1.6px;font-style:normal;background:#c6e88d;color:#132b23;position:relative}
+.brand-icon::after{content:"";position:absolute;width:19px;height:2px;bottom:7px;background:#17674b;border-radius:4px}
+.passkey-settings .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* iPhone-inspired grouped interface. System fonts, adaptive native inputs,
+   appearance colors and translucent navigation surfaces. */
+:root{color-scheme:light dark;background:#f2f2f7;color:#1c1c1e;--card:#fff;--ink:#1c1c1e;--muted:#68686d;--line:#dedee4;--green:#0069d9;--dark:#102541;--soft:#e8f2ff;--red:#c33630;--shadow:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{font-size:16px;-webkit-font-smoothing:antialiased}
+header{background:rgba(242,242,247,.94);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.header-inner{padding:12px 18px}
+.brand-icon{border-radius:12px;background:#0a6fe4;color:white;font-size:18px;letter-spacing:-1.2px}
+.brand-icon::after{background:#c1deff;height:2px;width:20px;bottom:7px}
+.brand span{color:var(--muted);font-size:12px}
+.brand strong{font-size:19px;letter-spacing:-.45px}
+.header-inner .settings-btn{color:var(--green)}
+h1{font-size:30px;font-weight:740;letter-spacing:-1.05px}
+h2{font-size:19px;font-weight:700;letter-spacing:-.4px}
+.card,.entry{border:0;border-radius:17px;box-shadow:none}
+.hero{background:#102541;color:#fff;box-shadow:none;border-radius:21px;padding:22px}
+.hero .subtle{color:#b5c8e7}
+.hero .lime{color:#87e7b5}
+.hero-number{letter-spacing:-1.8px}
+.periods,.switcher{background:#e4e4eb;gap:3px;padding:3px;border-radius:10px}
+.periods button,.switcher button{border:0;border-radius:8px;flex:1;color:var(--ink);padding:9px 6px;font-size:14px;min-height:36px;background:transparent;font-weight:550}
+.periods button.active,.switcher button.active{background:#fff;color:#202025;box-shadow:0 1px 4px #0002;font-weight:650}
+.period-nav button{background:transparent;border:0;color:var(--green);height:44px;width:44px}
+.btn{background:var(--green);font-size:16px;font-weight:650;border-radius:12px;min-height:48px}
+.btn.secondary{background:var(--soft);color:var(--green)}
+.btn.outline{background:var(--card);border:1px solid var(--line);color:var(--green)}
+.btn.danger{background:#ffe8e6;color:var(--red)}
+.category-icon{background:#e9f1fc; border-radius:10px}
+.category{border-bottom-color:var(--line);padding:13px 0}
+.cat-name{font-weight:600}
+.category-progress,.category-progress::-webkit-progress-bar{background:#e5e5ea}
+.category-progress::-webkit-progress-value{background:#0a84ff}
+.category-progress::-moz-progress-bar{background:#0a84ff}
+.category::after{content:none}
+.income{color:#197a3f}
+.note-panel{color:#334c69;background:var(--soft)}
+nav{background:rgba(249,249,251,.93);box-shadow:none;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding-top:6px}
+nav button{font-size:10px;font-weight:550}
+nav button.active{color:var(--green);font-weight:650}
+nav .add-nav span{background:#0a6fe4;border-radius:50%;color:#fff;width:35px;height:35px;font-size:28px;margin-top:0}
+nav button span{font-size:25px;line-height:30px}
+input,select,textarea{background:var(--card);border-color:var(--line);border-radius:11px;min-height:47px;font-size:16px}
+select{accent-color:var(--green)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline-color:#0a84ff}
+label{font-size:14px;gap:5px}
+.two>*{min-width:0}
+.gate-card{border:0;border-radius:23px;box-shadow:0 7px 30px #00000008}
+.gate-mark{background:var(--soft);border-radius:16px}
+dialog{border-radius:22px;background:var(--card)}
+.modal-top .icon-btn{border-radius:50%;background:var(--soft);color:var(--green);width:36px;min-width:36px;height:36px;min-height:36px;padding:0}
+@media(max-width:580px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:23px 23px 0 0;max-height:89dvh;padding:19px 19px calc(20px + env(safe-area-inset-bottom))}.header-inner{padding-inline:16px}main{padding:18px 16px 22px}.gate{padding:25px 16px}.section-head{margin-top:22px}.hero-number{font-size:39px}}
+@media(prefers-color-scheme:dark){
+:root{background:#000;color:#f2f2f7;--card:#1c1c1e;--ink:#f2f2f7;--muted:#b3b3bb;--line:#38383d;--green:#64aaff;--soft:#193554;--red:#ff8b84}
+header{background:rgba(17,17,19,.94)}
+nav{background:rgba(28,28,30,.94)}
+.hero{background:#142a47}
+.periods,.switcher{background:#26262b}
+.periods button,.switcher button{color:var(--ink)}
+.periods button.active,.switcher button.active{background:#47474d;color:#fff}
+.btn:not(.secondary):not(.outline):not(.danger){background:#1675e9;color:#fff}
+.category-icon{background:#27344a}
+.category-progress,.category-progress::-webkit-progress-bar{background:#38383d}
+.category-progress::-webkit-progress-value{background:#64aaff}
+.category-progress::-moz-progress-bar{background:#64aaff}
+.income{color:#64d792}
+.note-panel{color:#bbd6f6}
+.btn.danger,.badge.expired{background:#492323;color:var(--red)}
+.badge.used{background:#343438;color:#c1c1c8}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

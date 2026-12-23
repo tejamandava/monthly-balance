@@ -30,11 +30,30 @@
       return {format:FORMAT,version:VERSION,kdf:'PBKDF2-SHA256',iterations:ITERATIONS,cipher:'AES-256-GCM',salt:bytesTo64(salt),iv:bytesTo64(iv),data:bytesTo64(data)};
     }finally{plain.fill(0)}
   }
-  async function open(e,pass){
+  // The raw PBKDF2 material is obtained only for explicitly authorized passkey
+  // enrollment; the caller must zero the returned byte array immediately after wrapping.
+  async function deriveEnrollmentMaterial(e,pass){
+    const {salt}=validate(e);
+    if(typeof pass!=='string'||pass.length<1||pass.length>512)throw new Error('Invalid passphrase');
+    const passBytes=enc.encode(pass);
+    try{
+      const material=await crypto.subtle.importKey('raw',passBytes,'PBKDF2',false,['deriveBits']);
+      const bytes=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},material,256));
+      try{const key=await importKey(bytes);await openWithKey(e,key);return bytes}catch(err){bytes.fill(0);throw err}
+    }finally{passBytes.fill(0)}
+  }
+  async function importKey(bytes){
+    if(!(bytes instanceof Uint8Array)||bytes.length!==32)throw new Error('Invalid key material');
+    return crypto.subtle.importKey('raw',bytes,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  }
+  async function openWithKey(e,key){
     const {salt,iv,data}=validate(e);
-    const key=await derive(pass,salt);
     const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},key,data));
     try{return {value:JSON.parse(dec.decode(plain)),key,salt}}finally{plain.fill(0)}
   }
-  globalThis.MBVault=Object.freeze({available,validate,createKey,seal,open,format:FORMAT});
+  async function open(e,pass){
+    const {salt}=validate(e);
+    return openWithKey(e,await derive(pass,salt));
+  }
+  globalThis.MBVault=Object.freeze({available,validate,createKey,seal,open,openWithKey,importKey,deriveEnrollmentMaterial,format:FORMAT});
 })();

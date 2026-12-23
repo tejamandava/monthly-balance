@@ -1,8 +1,41 @@
-# Monthly Balance — private local-first finance tracker (v2)
+# Monthly Balance — private local-first finance tracker (v3)
 
-A mobile-friendly static application for income/paychecks, monthly and biweekly spending, fuel, categories, and credit-card offers. Uses standard system fonts and automatic light/dark appearance. No sample user ledger is included.
+A mobile-friendly static application for income/paychecks, monthly and biweekly spending, fuel, categories, and credit-card offers. Uses iPhone-inspired grouped cards, native system fonts and automatic light/dark appearance, with the TM monogram icon. No sample user ledger is included.
 
-## Deploy to GitHub Pages
+## Update an existing GitHub Pages installation (recommended)
+
+1. Open the **existing** app and export an encrypted backup from **More → Back up & restore**. Keep the recovery passphrase in a password manager.
+2. Extract this ZIP into the same repository and same folder where your existing app lives. Overwrite the source files; do not move the site, rename the repository, remove the home-screen app, or clear Safari/app storage.
+3. Commit and push the updated files:
+
+   ```sh
+   git add .
+   git commit -m "Add passkey unlock and improve category-aware expenses"
+   git push
+   ```
+
+4. After GitHub Pages finishes deploying, reopen/refresh the **same URL**, then unlock your ledger as before. Costco and Indian groceries records are automatically moved into the single Groceries category without changing amounts or stored merchant names.
+5. The new TM icon may take time to refresh on the iPhone home screen. Do not delete and reinstall the app unless you have first saved and verified an encrypted backup.
+
+## Enable Face ID / passkey
+
+1. Unlock using your existing recovery passphrase.
+2. Open **More → Privacy & security → Set up Face ID / passkey**.
+3. Verify your passphrase, tap **Create passkey**, and follow your device's passkey prompt.
+4. Tap **Confirm and enable** and complete device verification again. The app tests that the passkey can actually decrypt your existing vault before enabling the unlock button.
+5. Lock the app and choose **Unlock with Face ID / passkey**.
+
+A modern secure browser and a passkey provider supporting the WebAuthn PRF extension are required. Face ID is provided by your device, which can choose another verification method (including the device passcode). If unavailable, use the recovery passphrase. The passkey wrapper is stored only in this browser/app, is not in the backup, and must be set up again after moving to another device or restoring into a fresh storage area. Keep the recovery passphrase: it is required for recovery, backups and passkey changes.
+
+## Expense entry
+
+- Select any expense category in Overview, then **+ Expense**. The corresponding category is preselected.
+- Groceries has a quick pick for Costco, Indian groceries, Kroger and other stores; a custom merchant name is always allowed.
+- Utilities offers Electricity, Wi-Fi / Internet, Water, Natural gas, Trash / sewer, Mobile phone and more.
+- Fuel offers gas stations and optional gallons and odometer fields. The other built-in categories have suitable suggestions as well.
+- Groceries and Utilities filtered activity show totals by store or bill. Previously used merchant names appear in suggestions.
+
+## Deploy to GitHub Pages (new installation only)
 
 1. Extract the ZIP. Create a dedicated GitHub repository named `monthly-balance`.
 2. Copy all extracted files, including `.nojekyll`, into the root of that repository. Never commit a financial backup or exported CSV.
@@ -42,7 +75,7 @@ If v1 used the same browser origin, the app offers to encrypt the older local le
 
 ## Security model
 
-See SECURITY.md for the implemented controls and limitations. This is a tested first release, not an independently audited/certified financial product.
+See SECURITY.md for the implemented controls and limitations. This is a tested release, not an independently audited/certified financial product. Desktop automated tests use synthetic records and a simulated passkey provider; actual iPhone Face ID enrollment has to be verified on the target device.
 
 ## Version control
 
