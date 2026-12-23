@@ -114,3 +114,15 @@ nav{background:rgba(28,28,30,.94)}
 .badge.used{background:#343438;color:#c1c1c8}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep category-specific expense details together; custom input appears only
+   when it is useful. The picker retains the native iPhone select appearance. */
+.detail-fields{display:grid;gap:13px}
+.home-passkey{margin-top:16px;padding:15px;display:grid;gap:12px}
+.home-passkey-copy{display:flex;gap:11px;align-items:center}
+.home-passkey-mark{width:43px;height:43px;flex:none;display:grid;place-items:center;background:var(--soft);color:var(--green);border-radius:12px}
+.home-passkey-mark .passkey-icon{width:25px;height:25px}
+.home-passkey-copy p{margin-top:4px;line-height:1.35}
+.gate-mark .passkey-icon{width:32px;height:32px}
+.passkey-cta .link-btn{min-height:44px}
+.gate-card>.gate-error{margin:0 0 12px}

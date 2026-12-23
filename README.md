@@ -1,4 +1,4 @@
-# Monthly Balance — private local-first finance tracker (v3)
+# Monthly Balance — private local-first finance tracker (v4)
 
 A mobile-friendly static application for income/paychecks, monthly and biweekly spending, fuel, categories, and credit-card offers. Uses iPhone-inspired grouped cards, native system fonts and automatic light/dark appearance, with the TM monogram icon. No sample user ledger is included.
 
@@ -10,7 +10,7 @@ A mobile-friendly static application for income/paychecks, monthly and biweekly 
 
    ```sh
    git add .
-   git commit -m "Add passkey unlock and improve category-aware expenses"
+   git commit -m "Add dashboard Face ID and category-specific expense details"
    git push
    ```
 
@@ -19,21 +19,21 @@ A mobile-friendly static application for income/paychecks, monthly and biweekly 
 
 ## Enable Face ID / passkey
 
-1. Unlock using your existing recovery passphrase.
-2. Open **More → Privacy & security → Set up Face ID / passkey**.
-3. Verify your passphrase, tap **Create passkey**, and follow your device's passkey prompt.
-4. Tap **Confirm and enable** and complete device verification again. The app tests that the passkey can actually decrypt your existing vault before enabling the unlock button.
-5. Lock the app and choose **Unlock with Face ID / passkey**.
+**First-time setup:** create and securely save a recovery passphrase. The app immediately offers optional Face ID / passkey enrollment without asking you to enter it a second time. Tap **Create passkey**, follow the device prompt, then **Confirm and enable**. You can skip and enable it later.
 
-A modern secure browser and a passkey provider supporting the WebAuthn PRF extension are required. Face ID is provided by your device, which can choose another verification method (including the device passcode). If unavailable, use the recovery passphrase. The passkey wrapper is stored only in this browser/app, is not in the backup, and must be set up again after moving to another device or restoring into a fresh storage area. Keep the recovery passphrase: it is required for recovery, backups and passkey changes.
+**Existing ledger:** unlock with your recovery passphrase, then tap **Enable Face ID** on the Overview screen (or use More → Privacy & security). Verify your recovery passphrase and follow the two passkey prompts.
+
+When enabled, the lock screen prioritizes **Unlock with Face ID / passkey**. To use the password instead, select **Use recovery passphrase instead**. Your recovery passphrase remains necessary for backup restoration and recovery.
+
+A modern secure browser and a passkey provider supporting the WebAuthn PRF extension are required. Device verification can use Face ID or another verification method (such as the device passcode). If the provider does not support encrypted passkey unlocking, continue with your recovery passphrase. The encrypted passkey wrapper is stored only in this browser/app and is not included in backups. Re-enroll after restoring to a fresh storage area or moving to another device. Do not lose your recovery passphrase.
 
 ## Expense entry
 
 - Select any expense category in Overview, then **+ Expense**. The corresponding category is preselected.
-- Groceries has a quick pick for Costco, Indian groceries, Kroger and other stores; a custom merchant name is always allowed.
-- Utilities offers Electricity, Wi-Fi / Internet, Water, Natural gas, Trash / sewer, Mobile phone and more.
-- Fuel offers gas stations and optional gallons and odometer fields. The other built-in categories have suitable suggestions as well.
-- Groceries and Utilities filtered activity show totals by store or bill. Previously used merchant names appear in suggestions.
+- Each built-in category has one relevant optional selector. Groceries shows stores, Fuel shows stations and keeps optional gallons/odometer, Utilities shows bills and services, and Amazon shows purchase types instead of another merchant selector. Select **Other / custom** when you need to type a specific detail.
+- Other categories have corresponding choices such as restaurant types, housing payments, insurance policies, car expenses, shopping types, medical expenses, subscriptions, travel expenses and miscellaneous expenses.
+- Custom categories have a simple optional description field. Changing a category resets the detail picker to prevent a stale choice from being saved with the wrong category.
+- Existing records retain their descriptions, merchant names, categories and amounts (apart from the preexisting consolidation of Costco and Indian grocery categories). Groceries, Utilities and Amazon filtered activity show totals by detail.
 
 ## Deploy to GitHub Pages (new installation only)
 
@@ -75,7 +75,7 @@ If v1 used the same browser origin, the app offers to encrypt the older local le
 
 ## Security model
 
-See SECURITY.md for the implemented controls and limitations. This is a tested release, not an independently audited/certified financial product. Desktop automated tests use synthetic records and a simulated passkey provider; actual iPhone Face ID enrollment has to be verified on the target device.
+See SECURITY.md for the implemented controls and limitations. This is a tested release, not an independently audited/certified financial product. Automated logic tests use synthetic records, a simulated DOM and a simulated passkey provider. Actual iPhone Face ID enrollment and rendering have to be verified on the target device.
 
 ## Version control
 
